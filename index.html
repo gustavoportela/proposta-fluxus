@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fluxus · Proposta de Investimento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..900&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0A1118;
+    --ink-2:#101B24;
+    --surface:#14222C;
+    --surface-2:#1A2C38;
+    --paper:#EEF2F1;
+    --paper-2:#E2E9E7;
+    --artery:#E8603F;
+    --artery-dim:#E8603F66;
+    --vein:#3FA8A0;
+    --vein-dim:#3FA8A066;
+    --text-hi:#F5F8F7;
+    --text-lo:#93A3AB;
+    --text-dark:#0D1620;
+    --text-dark-lo:#516068;
+    --line:rgba(245,248,247,0.10);
+    --line-dark:rgba(13,22,32,0.10);
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--text-hi);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--artery);color:#fff;}
+
+  .display{font-family:'Fraunces',serif;}
+  .mono{font-family:'IBM Plex Mono',monospace;letter-spacing:0.02em;}
+
+  .wrap{max-width:1100px;margin:0 auto;padding:0 32px;}
+  @media(max-width:680px){.wrap{padding:0 22px;}}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;letter-spacing:0.16em;text-transform:uppercase;
+    color:var(--vein);
+    margin-bottom:22px;
+  }
+  .eyebrow::before{content:'';width:18px;height:1px;background:var(--vein);}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,17,24,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .navrow{
+    max-width:1100px;margin:0 auto;padding:18px 32px;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  @media(max-width:680px){.navrow{padding:16px 22px;}}
+  .navrow .brand{
+    font-family:'Fraunces',serif;font-weight:600;font-size:18px;letter-spacing:0.01em;
+    display:flex;align-items:center;gap:9px;
+  }
+  .brand .dot{width:7px;height:7px;border-radius:50%;background:var(--artery);box-shadow:0 0 0 3px var(--artery-dim);}
+  .navrow .tag{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-lo);letter-spacing:0.05em;}
+  @media(max-width:560px){.navrow .tag{display:none;}}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:100px 0 80px;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.15fr 0.85fr;gap:60px;align-items:center;
+  }
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:48px;}}
+  .hero h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(34px,5vw,58px);
+    line-height:1.08;
+    letter-spacing:-0.01em;
+    color:var(--text-hi);
+    margin-bottom:26px;
+  }
+  .hero h1 em{
+    font-style:italic;font-weight:400;
+    background:linear-gradient(95deg,var(--artery),var(--vein));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lead{
+    font-size:17.5px;color:var(--text-lo);max-width:46ch;margin-bottom:34px;
+  }
+  .meta-row{
+    display:flex;gap:36px;flex-wrap:wrap;
+    padding-top:26px;border-top:1px solid var(--line);
+  }
+  .meta-item .k{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-lo);margin-bottom:5px;}
+  .meta-item .v{font-size:14.5px;color:var(--text-hi);font-weight:500;}
+
+  /* vascular signature illustration */
+  .vasc-art{position:relative;height:420px;}
+  .vasc-art svg{width:100%;height:100%;}
+  .pulse-dot{filter:drop-shadow(0 0 6px currentColor);}
+
+  /* ---------- SECTION BASE ---------- */
+  section{padding:88px 0;border-bottom:1px solid var(--line);}
+  @media(max-width:680px){section{padding:64px 0;}}
+  .sec-head{max-width:640px;margin-bottom:48px;}
+  .sec-head h2{
+    font-family:'Fraunces',serif;font-weight:600;font-size:clamp(26px,3.4vw,38px);
+    line-height:1.15;letter-spacing:-0.01em;color:var(--text-hi);
+  }
+  .sec-head p{color:var(--text-lo);font-size:16px;margin-top:14px;max-width:54ch;}
+
+  /* ---------- DIAGNÓSTICO ---------- */
+  .diag-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;}
+  @media(max-width:780px){.diag-grid{grid-template-columns:1fr;gap:36px;}}
+  .diag-grid p{color:var(--text-lo);font-size:15.5px;}
+  .diag-grid p strong{color:var(--text-hi);font-weight:600;}
+  .before-list{list-style:none;display:flex;flex-direction:column;gap:16px;}
+  .before-list li{
+    display:flex;gap:14px;align-items:flex-start;
+    font-size:14.5px;color:var(--text-lo);
+    padding-bottom:16px;border-bottom:1px solid var(--line);
+  }
+  .before-list li:last-child{border-bottom:none;padding-bottom:0;}
+  .before-list .mark{color:var(--artery);font-family:'IBM Plex Mono',monospace;font-size:13px;flex-shrink:0;padding-top:1px;}
+
+  /* ---------- ARQUITETURA / PILARES ---------- */
+  .pillars{position:relative;}
+  .pillar-track{position:relative;padding-left:64px;}
+  @media(max-width:600px){.pillar-track{padding-left:42px;}}
+  .pillar-line{
+    position:absolute;left:18px;top:6px;bottom:6px;width:1px;
+    background:linear-gradient(180deg,var(--artery-dim),var(--line) 14%,var(--line) 86%,var(--vein-dim));
+  }
+  @media(max-width:600px){.pillar-line{left:10px;}}
+
+  .pillar{
+    position:relative;padding:26px 0;
+    display:grid;grid-template-columns:60px 1fr auto;gap:22px;align-items:center;
+    border-bottom:1px solid var(--line);
+  }
+  @media(max-width:680px){.pillar{grid-template-columns:1fr;gap:8px;}}
+  .pillar:last-child{border-bottom:none;}
+  .pillar .num{
+    font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--text-lo);
+  }
+  .pillar .node{
+    position:absolute;left:-58px;top:50%;transform:translate(-3px,-50%);
+    width:8px;height:8px;border-radius:50%;
+    background:var(--vein);
+    box-shadow:0 0 0 5px var(--ink), 0 0 14px 1px var(--vein-dim);
+  }
+  @media(max-width:600px){.pillar .node{left:-36px;}}
+  .pillar:nth-child(odd) .node{background:var(--artery);box-shadow:0 0 0 5px var(--ink), 0 0 14px 1px var(--artery-dim);}
+  .pillar h3{font-family:'Fraunces',serif;font-weight:600;font-size:19px;color:var(--text-hi);}
+  .pillar .desc{font-size:13.5px;color:var(--text-lo);margin-top:4px;}
+  .pillar .count{
+    font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--vein);
+    white-space:nowrap;text-align:right;
+  }
+  @media(max-width:680px){.pillar .count{text-align:left;color:var(--text-lo);}}
+
+  .total-strip{
+    margin-top:38px;padding:22px 28px;border-radius:var(--radius);
+    background:var(--surface);border:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+  }
+  .total-strip .label{font-size:14px;color:var(--text-lo);}
+  .total-strip .value{font-family:'Fraunces',serif;font-size:24px;color:var(--text-hi);}
+  .total-strip .value span{color:var(--vein);}
+
+  /* ---------- MÉTODO ---------- */
+  .method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
+  @media(max-width:780px){.method-grid{grid-template-columns:1fr;}}
+  .method-card{background:var(--ink);padding:34px 30px;}
+  .method-card .tagm{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--vein);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:14px;display:block;}
+  .method-card h4{font-family:'Fraunces',serif;font-weight:600;font-size:21px;margin-bottom:12px;color:var(--text-hi);}
+  .method-card p{font-size:14.5px;color:var(--text-lo);}
+
+  /* ---------- INVESTIMENTO TABLE ---------- */
+  .invest-table{width:100%;border-collapse:collapse;font-size:14.5px;}
+  .invest-table th{
+    text-align:left;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--text-lo);font-weight:500;padding:0 0 14px;border-bottom:1px solid var(--line);
+  }
+  .invest-table td{padding:18px 16px 18px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--text-lo);}
+  .invest-table tr:last-child td{border-bottom:none;}
+  .invest-table td.scope{color:var(--text-hi);font-weight:500;}
+  .invest-table td.hrs{font-family:'IBM Plex Mono',monospace;color:var(--text-lo);white-space:nowrap;}
+  .invest-table tbody tr{transition:background 0.2s;}
+  .invest-table tbody tr:hover{background:rgba(63,168,160,0.045);}
+  .invest-table-wrap{overflow-x:auto;}
+  @media(max-width:780px){.invest-table{min-width:680px;}}
+
+  .invest-total{
+    margin-top:36px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;
+    padding-top:30px;border-top:1px solid var(--line);
+  }
+  .invest-total .htot{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--text-lo);}
+  .invest-total .vtot{font-family:'Fraunces',serif;font-size:clamp(36px,5vw,56px);font-weight:600;line-height:1;color:var(--text-hi);}
+  .invest-total .vtot small{font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--text-lo);font-weight:400;margin-left:8px;}
+
+  /* ---------- PAGAMENTO ---------- */
+  .pay-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
+  @media(max-width:780px){.pay-row{grid-template-columns:1fr;}}
+  .pay-card{background:var(--ink);padding:30px;position:relative;}
+  .pay-card .pct{font-family:'Fraunces',serif;font-size:38px;color:var(--vein);font-weight:600;}
+  .pay-card .pct.artery{color:var(--artery);}
+  .pay-card .milestone{font-size:13.5px;color:var(--text-lo);margin-top:10px;}
+  .pay-card .label{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-hi);margin-top:18px;}
+
+  /* ---------- ESCOPO / FORA ---------- */
+  .scope-cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;}
+  @media(max-width:780px){.scope-cols{grid-template-columns:1fr;gap:32px;}}
+  .scope-box{padding:28px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);}
+  .scope-box.out{background:transparent;border:1px dashed var(--line);}
+  .scope-box h4{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:18px;color:var(--vein);}
+  .scope-box.out h4{color:var(--text-lo);}
+  .scope-box ul{list-style:none;display:flex;flex-direction:column;gap:11px;}
+  .scope-box li{font-size:14px;color:var(--text-lo);display:flex;gap:10px;}
+  .scope-box li::before{content:'•';color:var(--vein);flex-shrink:0;}
+  .scope-box.out li::before{color:var(--text-lo);}
+
+  /* ---------- CLOSING ---------- */
+  .closing{border-bottom:none;padding-bottom:60px;}
+  .closing-inner{
+    display:grid;grid-template-columns:1.3fr 0.7fr;gap:48px;align-items:end;
+  }
+  @media(max-width:780px){.closing-inner{grid-template-columns:1fr;}}
+  .closing h2{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(24px,3vw,32px);line-height:1.3;color:var(--text-hi);}
+  .closing h2 em{font-style:italic;color:var(--vein);}
+  .sign{text-align:right;}
+  @media(max-width:780px){.sign{text-align:left;}}
+  .sign .name{font-family:'Fraunces',serif;font-size:20px;color:var(--text-hi);margin-bottom:4px;}
+  .sign .role{font-size:13px;color:var(--text-lo);}
+  .sign .valid{margin-top:18px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-lo);text-transform:uppercase;letter-spacing:0.06em;}
+
+  footer{padding:28px 0 50px;}
+  .footer-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+  .footer-row .mono{font-size:11px;color:var(--text-lo);}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity 0.7s ease, transform 0.7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="navrow">
+    <div class="brand"><span class="dot"></span>Fluxus · Proposta</div>
+    <div class="tag mono">PREPARADO PARA DCM DIGITAL · JUN 2026</div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <div class="eyebrow">Proposta de investimento</div>
+      <h1>Um site não posiciona<br>uma clínica. <em>Uma arquitetura, sim.</em></h1>
+      <p class="lead">Reestruturação digital completa da Clínica Fluxus, desenhada para o Google e para a nova geração de buscas por inteligência artificial: AI Overview, ChatGPT, Gemini e Perplexity.</p>
+      <div class="meta-row">
+        <div class="meta-item"><div class="k">Escopo</div><div class="v">Site completo, do zero</div></div>
+        <div class="meta-item"><div class="k">Stack</div><div class="v">Next.js + React + TypeScript</div></div>
+        <div class="meta-item"><div class="k">Design</div><div class="v">Figma, sob medida</div></div>
+      </div>
+    </div>
+    <div class="vasc-art reveal">
+      <svg viewBox="0 0 300 420" fill="none">
+        <path id="artP" d="M40 10 C 90 60, 10 120, 70 180 C 130 240, 50 290, 110 360 C 140 395, 170 400, 200 410" stroke="var(--artery)" stroke-width="1.6" stroke-opacity="0.55"/>
+        <path id="veinP" d="M260 5 C 200 50, 270 110, 200 170 C 140 225, 230 270, 170 340 C 145 375, 110 395, 80 415" stroke="var(--vein)" stroke-width="1.6" stroke-opacity="0.55"/>
+        <circle r="4" fill="var(--artery)" class="pulse-dot"><animateMotion dur="4.5s" repeatCount="indefinite" path="M40 10 C 90 60, 10 120, 70 180 C 130 240, 50 290, 110 360 C 140 395, 170 400, 200 410"/></circle>
+        <circle r="4" fill="var(--vein)" class="pulse-dot"><animateMotion dur="5.4s" repeatCount="indefinite" path="M260 5 C 200 50, 270 110, 200 170 C 140 225, 230 270, 170 340 C 145 375, 110 395, 80 415"/></circle>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section id="diag">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">O ponto de partida</div>
+      <h2>O site atual entrega o básico. A captação exige profundidade.</h2>
+    </div>
+    <div class="diag-grid reveal">
+      <p>O site da Fluxus hoje é <strong>institucional</strong>: poucas páginas concentrando muitas especialidades, exames e tratamentos. Funciona como cartão de visitas, mas mecanismos de busca, e principalmente as plataformas de IA generativa, não recompensam cartões de visita. Eles recompensam <strong>profundidade temática, autoridade médica e estrutura</strong>.</p>
+      <ul class="before-list">
+        <li><span class="mark">01</span> Todos os exames Doppler concentrados em uma única página</li>
+        <li><span class="mark">02</span> Todos os tratamentos concentrados em uma única página</li>
+        <li><span class="mark">03</span> Poucas páginas dedicadas às doenças vasculares</li>
+        <li><span class="mark">04</span> Baixa cobertura de palavras-chave estratégicas e de termos locais</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="arquitetura">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">A solução</div>
+      <h2>Sete pilares. Mais de 150 páginas. Uma estrutura que cresce sozinha.</h2>
+      <p>Não é um site maior, é uma arquitetura de conteúdo construída para sustentar centenas de páginas futuras sem retrabalho de estrutura.</p>
+    </div>
+
+    <div class="pillar-track reveal">
+      <div class="pillar-line"></div>
+
+      <div class="pillar">
+        <span class="node"></span>
+        <span class="num mono">01</span>
+        <div><h3>A Clínica</h3><div class="desc">Institucional, história, diferenciais, unidades Asa Sul e Taguatinga</div></div>
+        <span class="count">6 páginas</span>
+      </div>
+      <div class="pillar">
+        <span class="node"></span>
+        <span class="num mono">02</span>
+        <div><h3>Corpo Clínico</h3><div class="desc">Página própria por médico, com CRM, formação, atuação e CTA</div></div>
+        <span class="count">6–8 páginas</span>
+      </div>
+      <div class="pillar">
+        <span class="node"></span>
+        <span class="num mono">03</span>
+        <div><h3>Doenças Vasculares</h3><div class="desc">Varizes, vasinhos, trombose, lipedema e outras condições, com subtemas</div></div>
+        <span class="count">24+ páginas</span>
+      </div>
+      <div class="pillar">
+        <span class="node"></span>
+        <span class="num mono">04</span>
+        <div><h3>Exames Vasculares</h3><div class="desc">Cada modalidade de Eco Doppler com página própria</div></div>
+        <span class="count">10 páginas</span>
+      </div>
+      <div class="pillar">
+        <span class="node"></span>
+        <span class="num mono">05</span>
+        <div><h3>Tratamentos</h3><div class="desc">Varizes e procedimentos arteriais, individualizados</div></div>
+        <span class="count">9 páginas</span>
+      </div>
+      <div class="pillar">
+        <span class="node"></span>
+        <span class="num mono">06</span>
+        <div><h3>SEO Local</h3><div class="desc">Asa Sul e Taguatinga, com captação geolocalizada por especialidade</div></div>
+        <span class="count">8 páginas</span>
+      </div>
+      <div class="pillar">
+        <span class="node"></span>
+        <span class="num mono">07</span>
+        <div><h3>Blog</h3><div class="desc">Arquitetura pronta para 50 a 100+ artigos, por categoria</div></div>
+        <span class="count">infraestrutura pronta</span>
+      </div>
+    </div>
+
+    <div class="total-strip reveal">
+      <div class="label">Estrutura entregue na Fase 1</div>
+      <div class="value">~150 páginas · <span>arquitetura para centenas</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="metodo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Stack & processo</div>
+      <h2>Tecnologia moderna, processo direto, sem camadas desnecessárias entre design e código.</h2>
+      <p>O valor abaixo reflete um processo enxuto: design feito sob medida, sem terceirização de etapas, e uma stack escolhida para performance e escalabilidade reais, não para impressionar tecnicamente.</p>
+    </div>
+    <div class="method-grid reveal">
+      <div class="method-card">
+        <span class="tagm">Design</span>
+        <h4>Figma</h4>
+        <p>Sistema visual desenhado sob medida para a Fluxus, não um template adaptado. Cada um dos ~12 templates (médico, doença, exame, tratamento, local, blog) recebe a mesma atenção de uma página única.</p>
+      </div>
+      <div class="method-card">
+        <span class="tagm">Frontend</span>
+        <h4>Next.js + React + TypeScript</h4>
+        <p>Componentização real: um template novo não significa código do zero. Renderização otimizada para usuários reais e para os robôs de indexação e leitura de IA generativa.</p>
+      </div>
+      <div class="method-card">
+        <span class="tagm">CMS & Infra</span>
+        <h4>CMS headless + Vercel</h4>
+        <p>A equipe da clínica publica médicos, exames, tratamentos e artigos sem depender de desenvolvedor. Deploy contínuo, performance de ponta e Core Web Vitals sob controle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="investimento">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">O investimento</div>
+      <h2>Onde cada hora é alocada, e por quê.</h2>
+    </div>
+
+    <div class="invest-table-wrap reveal">
+      <table class="invest-table">
+        <thead>
+          <tr><th>Frente</th><th>Horas</th><th>Justificativa</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="scope">Arquitetura de Informação</td>
+            <td class="hrs">30–40h</td>
+            <td>Mapeamento dos 7 pilares e suas relações, base que evita retrabalho ao escalar para centenas de páginas</td>
+          </tr>
+          <tr>
+            <td class="scope">Design (Figma)</td>
+            <td class="hrs">40–60h</td>
+            <td>Sistema visual + ~12 templates de página, desktop e mobile</td>
+          </tr>
+          <tr>
+            <td class="scope">Desenvolvimento (Next.js + React)</td>
+            <td class="hrs">60–100h</td>
+            <td>Componentização real, uma página nova não exige código novo</td>
+          </tr>
+          <tr>
+            <td class="scope">CMS headless</td>
+            <td class="hrs">15–25h</td>
+            <td>Equipe da clínica publica médicos, exames e tratamentos sem depender de desenvolvedor</td>
+          </tr>
+          <tr>
+            <td class="scope">SEO técnico + preparo para IA</td>
+            <td class="hrs">20–30h</td>
+            <td>Dados estruturados e sinais de autoridade médica (E-E-A-T) para ser lido e citado por buscadores de IA</td>
+          </tr>
+          <tr>
+            <td class="scope">QA, performance e publicação</td>
+            <td class="hrs">15–20h</td>
+            <td>Core Web Vitals, responsividade e testes validados antes do ar</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="invest-total reveal">
+      <div>
+        <div class="htot">~190h de execução · fase 1 completa</div>
+      </div>
+      <div class="vtot">R$ 25.000<small>investimento total</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="pagamento">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Forma de pagamento</div>
+      <h2>Três marcos, alinhados à entrega real.</h2>
+    </div>
+    <div class="pay-row reveal">
+      <div class="pay-card">
+        <div class="pct">40%</div>
+        <div class="label">Entrada</div>
+        <div class="milestone">Assinatura do contrato, início da arquitetura de informação e wireframes</div>
+      </div>
+      <div class="pay-card">
+        <div class="pct artery">30%</div>
+        <div class="label">Aprovação</div>
+        <div class="milestone">Design system e templates principais aprovados pela clínica</div>
+      </div>
+      <div class="pay-card">
+        <div class="pct">30%</div>
+        <div class="label">Entrega</div>
+        <div class="milestone">Site publicado, CMS configurado e equipe treinada para gerenciar conteúdo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="escopo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Transparência de escopo</div>
+      <h2>O que está incluso, e o que não está.</h2>
+      <p>Definir os dois lados evita o maior risco de um projeto deste porte: escopo que nunca termina.</p>
+    </div>
+    <div class="scope-cols reveal">
+      <div class="scope-box">
+        <h4>Incluso na Fase 1</h4>
+        <ul>
+          <li>Arquitetura completa dos 7 pilares</li>
+          <li>Design e desenvolvimento de todos os templates</li>
+          <li>CMS para publicação autônoma da clínica</li>
+          <li>SEO técnico e preparo para buscas de IA</li>
+          <li>Número fechado de páginas por categoria, definido em conjunto</li>
+        </ul>
+      </div>
+      <div class="scope-box out">
+        <h4>Fora do escopo</h4>
+        <ul>
+          <li>Redação médica dos artigos do blog (50–100 textos)</li>
+          <li>Produção de fotografia ou vídeo novos</li>
+          <li>Gestão de tráfego pago</li>
+          <li>Manutenção e novas páginas após o lançamento, disponível como pacote à parte</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap closing-inner reveal">
+    <h2>Fluxus não vai competir com mais um site institucional. <em>Vai competir com a estrutura que ninguém mais tem.</em></h2>
+    <div class="sign">
+      <div class="name">Gustavo</div>
+      <div class="role">UX/UI Design & Desenvolvimento</div>
+      <div class="valid">Proposta válida por 15 dias</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-row">
+    <span class="mono">FLUXUS · PROPOSTA DE INVESTIMENTO</span>
+    <span class="mono">JUNHO 2026</span>
+  </div>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:0.12});
+  els.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
